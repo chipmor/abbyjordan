@@ -1,0 +1,119 @@
+.navigation {
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+.navLogo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.navMenu {
+  display: flex;
+  list-style: none;
+  gap: 40px;
+}
+
+.navLink {
+  color: #333;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  position: relative;
+  display: inline-block;
+}
+
+.navLink:hover {
+  color: #667eea;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transition: width 0.3s ease;
+}
+
+.navLink:hover::after {
+  width: 100%;
+}
+
+.navLink.active {
+  color: #667eea;
+  font-weight: 600;
+}
+
+.navLink.active::after {
+  width: 100%;
+}
+
+.navLink.disabled {
+  color: #ccc;
+  cursor: not-allowed;
+  position: relative;
+}
+
+.navLink.disabled:hover::after {
+  display: none;
+}
+
+.navLink.disabled::before {
+  content: attr(title);
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.navLink.disabled:hover::before {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .navContainer {
+    height: 60px;
+  }
+
+  .navLogo {
+    font-size: 1.2rem;
+  }
+
+  .navMenu {
+    gap: 20px;
+  }
+
+  .navLink {
+    font-size: 0.85rem;
+  }
+}

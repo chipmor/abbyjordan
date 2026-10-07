@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
+import styles from './Navigation.module.css'
 
 function Navigation() {
   const location = useLocation()
@@ -6,29 +7,29 @@ function Navigation() {
   const isActive = (path) => location.pathname === path
 
   return (
-    <nav className="navigation">
-      <div className="nav-container">
-        <div className="nav-logo">A & J</div>
-        <ul className="nav-menu">
+    <nav className={styles.navigation}>
+      <div className={styles.navContainer}>
+        <div className={styles.navLogo}>A & J</div>
+        <ul className={styles.navMenu}>
           <li>
-            <Link to="/" className={isActive('/') ? 'nav-link active' : 'nav-link'}>
+            <Link to="/" className={isActive('/') ? `${styles.navLink} ${styles.active}` : styles.navLink}>
               Home
             </Link>
           </li>
           <li>
-            <Link to="/rsvp" className={isActive('/rsvp') ? 'nav-link active' : 'nav-link'}>
+            <Link to="/rsvp" className={isActive('/rsvp') ? `${styles.navLink} ${styles.active}` : styles.navLink}>
               RSVP
             </Link>
           </li>
           <li>
-            <Link to="/details" className={isActive('/details') ? 'nav-link active' : 'nav-link'}>
+            <div className={`${styles.navLink} ${styles.disabled}`} title="Coming soon">
               Event Details
-            </Link>
+            </div>
           </li>
           <li>
-            <Link to="/registry" className={isActive('/registry') ? 'nav-link active' : 'nav-link'}>
+            <div className={`${styles.navLink} ${styles.disabled}`} title="Coming soon">
               Registry
-            </Link>
+            </div>
           </li>
         </ul>
       </div>

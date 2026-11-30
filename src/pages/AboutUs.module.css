@@ -1,0 +1,105 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.section {
+  margin-bottom: 60px;
+}
+
+.section h2 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: #333;
+  font-weight: 700;
+}
+
+.section p {
+  font-size: 1.05rem;
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.section p:last-child {
+  margin-bottom: 0;
+}
+
+.couple {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 60px;
+  align-items: center;
+}
+
+.personInfo h3 {
+  font-size: 1.5rem;
+  color: #667eea;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.personInfo p {
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.personInfo p:last-child {
+  margin-bottom: 0;
+}
+
+.timeline {
+  border-left: 3px solid #667eea;
+  padding-left: 30px;
+  position: relative;
+}
+
+.timelineItem {
+  margin-bottom: 35px;
+  position: relative;
+}
+
+.timelineItem::before {
+  content: '';
+  position: absolute;
+  left: -36px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  background: #667eea;
+  border-radius: 50%;
+}
+
+.timelineYear {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #667eea;
+  margin-bottom: 5px;
+}
+
+.timelineDescription {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .section h2 {
+    font-size: 1.5rem;
+  }
+
+  .couple {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .personInfo h3 {
+    font-size: 1.3rem;
+  }
+
+  .section p {
+    font-size: 1rem;
+  }
+}

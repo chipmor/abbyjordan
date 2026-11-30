@@ -1,68 +1,83 @@
-.hero {
+.about {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 80px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.hero h2 {
+.about h2 {
   font-size: 2.5rem;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
   color: #333;
+  font-weight: 700;
 }
 
-.hero p {
+.about p {
   font-size: 1.1rem;
   color: #666;
-  line-height: 1.6;
+  line-height: 1.8;
+  letter-spacing: 0.3px;
 }
 
-.features {
-  margin: 60px 0;
-}
-
-.features h2 {
-  font-size: 2rem;
-  margin-bottom: 40px;
+.ctaSection {
   text-align: center;
-  color: #333;
-}
-
-.featuresGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 30px;
-  margin-bottom: 40px;
-}
-
-.featureCard {
+  padding: 60px 20px;
   background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
-  padding: 30px;
   border-radius: 10px;
   border: 1px solid #667eea30;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 500px;
+  margin: 0 auto;
 }
 
-.featureCard:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.1);
+.rsvpButton {
+  display: inline-block;
+  padding: 16px 50px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 6px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  letter-spacing: 1px;
 }
 
-.featureCard h3 {
-  font-size: 1.3rem;
-  margin-bottom: 15px;
-  color: #667eea;
+.rsvpButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
 }
 
-.featureCard p {
-  color: #666;
-  line-height: 1.6;
+.rsvpButton:active {
+  transform: translateY(-1px);
+}
+
+.rsvpDeadline {
+  margin-top: 20px;
+  color: #999;
+  font-size: 0.95rem;
+  font-style: italic;
 }
 
 @media (max-width: 768px) {
-  .hero h2 {
+  .about {
+    margin-bottom: 60px;
+  }
+
+  .about h2 {
     font-size: 1.8rem;
   }
 
-  .features h2 {
-    font-size: 1.5rem;
+  .about p {
+    font-size: 1rem;
+  }
+
+  .ctaSection {
+    padding: 40px 20px;
+  }
+
+  .rsvpButton {
+    font-size: 1rem;
+    padding: 14px 40px;
   }
 }

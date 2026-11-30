@@ -1,76 +1,8 @@
-import { useState } from 'react'
+import { useForm, ValidationError } from '@formspree/react'
 import styles from './RSVP.module.css'
 
 function RSVP() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    guestCount: '1',
-    attending: '',
-    dietaryRestrictions: '',
-    specialRequests: '',
-  })
-
-  const [submitted, setSubmitted] = useState(false)
-  const [errors, setErrors] = useState({})
-
-  const handleChange = (e) => {
-    const { name, value } = e.target
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }))
-    if (errors[name]) {
-      setErrors(prev => ({
-        ...prev,
-        [name]: ''
-      }))
-    }
-  }
-
-  const validateForm = () => {
-    const newErrors = {}
-
-    if (!formData.name.trim()) {
-      newErrors.name = 'Name is required'
-    }
-
-    if (!formData.email.trim()) {
-      newErrors.email = 'Email is required'
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'Please enter a valid email'
-    }
-
-    if (!formData.attending) {
-      newErrors.attending = 'Please indicate if you can attend'
-    }
-
-    setErrors(newErrors)
-    return Object.keys(newErrors).length === 0
-  }
-
-  const handleSubmit = (e) => {
-    e.preventDefault()
-
-    if (!validateForm()) {
-      return
-    }
-
-    console.log('RSVP Submitted:', formData)
-    setSubmitted(true)
-
-    setTimeout(() => {
-      setFormData({
-        name: '',
-        email: '',
-        guestCount: '1',
-        attending: '',
-        dietaryRestrictions: '',
-        specialRequests: '',
-      })
-      setSubmitted(false)
-    }, 3000)
-  }
+  const [state, handleSubmit] = useForm('meaeezwk')
 
   return (
     <>
@@ -80,7 +12,7 @@ function RSVP() {
       </section>
 
       <div className={styles.formContainer}>
-        {submitted && (
+        {state.succeeded && (
           <div className={styles.successMessage}>
             ✓ Thank you for your RSVP! We'll see you there!
           </div>
@@ -95,11 +27,10 @@ function RSVP() {
               type="text"
               id="name"
               name="name"
-              value={formData.name}
-              onChange={handleChange}
+              required
               placeholder="Your full name"
             />
-            {errors.name && <div className={styles.errorMessage}>{errors.name}</div>}
+            <ValidationError field="name" errors={state.errors} />
           </div>
 
           <div className={styles.formGroup}>
@@ -110,11 +41,10 @@ function RSVP() {
               type="email"
               id="email"
               name="email"
-              value={formData.email}
-              onChange={handleChange}
+              required
               placeholder="your@email.com"
             />
-            {errors.email && <div className={styles.errorMessage}>{errors.email}</div>}
+            <ValidationError field="email" errors={state.errors} />
           </div>
 
           <div className={styles.formGroup}>
@@ -124,8 +54,7 @@ function RSVP() {
             <select
               id="guestCount"
               name="guestCount"
-              value={formData.guestCount}
-              onChange={handleChange}
+              defaultValue="1"
             >
               <option value="1">1 Guest</option>
               <option value="2">2 Guests</option>
@@ -145,9 +74,8 @@ function RSVP() {
                   type="radio"
                   id="attending-yes"
                   name="attending"
-                  value="yes"
-                  checked={formData.attending === 'yes'}
-                  onChange={handleChange}
+                  value="Yes, I'll be there!"
+                  required
                 />
                 <label htmlFor="attending-yes">Yes, I'll be there!</label>
               </div>
@@ -156,14 +84,13 @@ function RSVP() {
                   type="radio"
                   id="attending-no"
                   name="attending"
-                  value="no"
-                  checked={formData.attending === 'no'}
-                  onChange={handleChange}
+                  value="No, I can't make it"
+                  required
                 />
                 <label htmlFor="attending-no">No, I can't make it</label>
               </div>
             </div>
-            {errors.attending && <div className={styles.errorMessage}>{errors.attending}</div>}
+            <ValidationError field="attending" errors={state.errors} />
           </div>
 
           <div className={styles.formGroup}>
@@ -173,8 +100,6 @@ function RSVP() {
             <textarea
               id="dietaryRestrictions"
               name="dietaryRestrictions"
-              value={formData.dietaryRestrictions}
-              onChange={handleChange}
               placeholder="Any allergies or dietary preferences..."
             />
           </div>
@@ -186,14 +111,16 @@ function RSVP() {
             <textarea
               id="specialRequests"
               name="specialRequests"
-              value={formData.specialRequests}
-              onChange={handleChange}
               placeholder="Let us know if there's anything special..."
             />
           </div>
 
-          <button type="submit" className={styles.submitButton}>
-            Submit RSVP
+          <button
+            type="submit"
+            className={styles.submitButton}
+            disabled={state.submitting}
+          >
+            {state.submitting ? 'Submitting...' : 'Submit RSVP'}
           </button>
         </form>
       </div>

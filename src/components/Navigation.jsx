@@ -1,6 +1,14 @@
 import { Link, useLocation } from 'react-router-dom'
 import styles from './Navigation.module.css'
 
+const LINKS = [
+  { label: 'Home', path: '/' },
+  { label: 'Schedule', path: '/details' },
+  { label: 'Wedding Party', path: '/wedding-party' },
+  { label: 'Travel', path: '/travel' },
+  { label: 'Gallery', path: '/gallery' },
+]
+
 function Navigation() {
   const location = useLocation()
 
@@ -9,28 +17,15 @@ function Navigation() {
   return (
     <nav className={styles.navigation}>
       <div className={styles.navContainer}>
-        <div className={styles.navLogo}>A & J</div>
+        <div className={styles.navLogo}>Abby &amp; Jordan</div>
         <ul className={styles.navMenu}>
-          <li>
-            <Link to="/" className={isActive('/') ? `${styles.navLink} ${styles.active}` : styles.navLink}>
-              Home
-            </Link>
-          </li>
-          <li>
-            <Link to="/rsvp" className={isActive('/rsvp') ? `${styles.navLink} ${styles.active}` : styles.navLink}>
-              RSVP
-            </Link>
-          </li>
-          <li>
-            <div className={`${styles.navLink} ${styles.disabled}`} title="Coming soon">
-              Event Details
-            </div>
-          </li>
-          <li>
-            <div className={`${styles.navLink} ${styles.disabled}`} title="Coming soon">
-              Registry
-            </div>
-          </li>
+          {LINKS.map(({ label, path }) => (
+            <li key={path}>
+              <Link to={path} className={isActive(path) ? `${styles.navLink} ${styles.active}` : styles.navLink}>
+                {label}
+              </Link>
+            </li>
+          ))}
         </ul>
       </div>
     </nav>

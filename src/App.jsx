@@ -1,32 +1,32 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import Navigation from './components/Navigation'
 import Home from './pages/Home'
+import AboutUs from './pages/AboutUs'
 import RSVP from './pages/RSVP'
 import EventDetails from './pages/EventDetails'
 import Registry from './pages/Registry'
+import WeddingParty from './pages/WeddingParty'
+import styles from './Layout.module.css'
 
 function App() {
   return (
     <Router>
-      <div className="app-wrapper">
+      <div className={styles.appWrapper}>
         <Navigation />
 
-        <header className="header">
-          <h1>Abby and Jordan</h1>
-          <p className="subtitle">Welcome to our wedding website</p>
-        </header>
-
-        <main className="main-content">
+        <main className={styles.mainContent}>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/about" element={<AboutUs />} />
             <Route path="/rsvp" element={<RSVP />} />
             <Route path="/details" element={<EventDetails />} />
             <Route path="/registry" element={<Registry />} />
+            <Route path="/wedding-party" element={<WeddingParty />} />
           </Routes>
         </main>
 
-        <footer className="footer">
-          <p>&copy; 2026 Abby & Jordan. All rights reserved.</p>
+        <footer className={styles.footer}>
+          <p>&copy; 2026 Abby & Jordan. Some rights reserved.</p>
         </footer>
       </div>
     </Router>

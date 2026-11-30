@@ -1,0 +1,92 @@
+.navigation {
+  background: #3c2a21;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  font-family: 'Libre Baskerville', Georgia, serif;
+}
+
+.navContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.navLogo {
+  font-size: 2rem;
+  font-weight: 400;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.45em;
+  /* offset trailing letter-spacing so the wordmark stays centered */
+  text-indent: 0.45em;
+  white-space: nowrap;
+}
+
+.navMenu {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.navLink {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 400;
+  transition: opacity 0.3s ease;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.navLink:hover {
+  opacity: 0.8;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #fff;
+  transition: width 0.3s ease;
+}
+
+.navLink:hover::after {
+  width: 100%;
+}
+
+.navLink.active::after {
+  width: 100%;
+}
+
+
+@media (max-width: 768px) {
+  .navContainer {
+    padding: 20px 16px 16px;
+    gap: 16px;
+  }
+
+  .navLogo {
+    font-size: 1.4rem;
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+  }
+
+  .navMenu {
+    gap: 18px;
+  }
+
+  .navLink {
+    font-size: 0.9rem;
+  }
+}

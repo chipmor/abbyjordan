@@ -1,3 +1,4 @@
+import { UtensilsCrossed, CalendarHeart, HeartHandshake } from 'lucide-react'
 import styles from './EventDetails.module.css'
 
 const VENUE = {
@@ -18,6 +19,7 @@ const SCHEDULE = [
         start: '1700',
         end: '2000',
         timeLabel: '5:00 pm - 8:00 pm',
+        venue: VENUE,
       },
       {
         id: 'cocktail-hour-fri-1',
@@ -48,48 +50,15 @@ const SCHEDULE = [
   },
 ]
 
+const ICONS = {
+  dinner: UtensilsCrossed,
+  cocktail: CalendarHeart,
+  ceremony: HeartHandshake,
+}
+
 function Icon({ type }) {
-  const common = {
-    width: 56,
-    height: 56,
-    viewBox: '0 0 64 64',
-    fill: 'none',
-    stroke: 'currentColor',
-    strokeWidth: 1.6,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
-    'aria-hidden': true,
-    className: styles.icon,
-  }
-
-  if (type === 'dinner') {
-    return (
-      <svg {...common}>
-        <circle cx="32" cy="34" r="16" />
-        <circle cx="32" cy="34" r="11" />
-        <path d="M8 16v12c0 3 2 5 4 5s4-2 4-5V16M12 16v34" />
-        <path d="M56 16c-3 2-4 6-4 12 0 3 2 5 4 5v15M56 16v34" />
-      </svg>
-    )
-  }
-
-  if (type === 'ceremony') {
-    return (
-      <svg {...common}>
-        <path d="M26 24c-2-4-8-4-10 0-2 4 0 8 10 16 10-8 12-12 10-16-2-4-8-4-10 0z" />
-        <path d="M44 24c-2-4-8-4-10 0-2 4 0 8 10 16 10-8 12-12 10-16-2-4-8-4-10 0z" />
-      </svg>
-    )
-  }
-
-  // cocktail: calendar with heart
-  return (
-    <svg {...common}>
-      <rect x="10" y="14" width="44" height="40" rx="4" />
-      <path d="M10 24h44M22 9v8M42 9v8" />
-      <path d="M32 46c-6-4-9-7-9-11 0-3 2-5 5-5 2 0 3 1 4 3 1-2 2-3 4-3 3 0 5 2 5 5 0 4-3 7-9 11z" />
-    </svg>
-  )
+  const LucideIcon = ICONS[type]
+  return <LucideIcon size={56} strokeWidth={1.4} className={styles.icon} aria-hidden="true" />
 }
 
 function googleCalendarUrl(event, title) {
@@ -119,10 +88,13 @@ function EventDetails() {
 
           {day.events.map((event) => (
             <article key={event.id} className={styles.event}>
-              <Icon type={event.icon} />
-              <h3 className={styles.title}>{event.title}</h3>
-              <p className={styles.time}>{event.timeLabel}</p>
+              <div className={styles.main}>
+                <Icon type={event.icon} />
+                <h3 className={styles.title}>{event.title}</h3>
+                <p className={styles.time}>{event.timeLabel}</p>
+              </div>
 
+              <div className={styles.details}>
               {event.venue && (
                 <div className={styles.venue}>
                   <p className={styles.venueName}>{event.venue.name}</p>
@@ -156,6 +128,7 @@ function EventDetails() {
                 >
                   Add to calendar
                 </a>
+              </div>
               </div>
             </article>
           ))}

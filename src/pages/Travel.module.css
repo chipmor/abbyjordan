@@ -1,0 +1,142 @@
+/* Full-bleed espresso panel, matching the Schedule and Wedding Party pages.
+   Negative margins cancel the padding of .mainContent (Layout.module.css). */
+.page {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: -60px;
+  margin-bottom: -60px;
+  background: #3c2a21;
+  color: #f7f3ef;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  padding: 80px 24px 90px;
+  text-align: center;
+}
+
+.inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.heading {
+  font-size: 1.4rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  margin-bottom: 36px;
+  line-height: 1.5;
+}
+
+.hotel {
+  padding-bottom: 48px;
+  margin-bottom: 48px;
+  border-bottom: 1px solid rgba(247, 243, 239, 0.14);
+}
+
+.hotel:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.address {
+  display: block;
+  color: #f7f3ef;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-bottom: 6px;
+}
+
+.phone {
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+
+.button {
+  display: inline-block;
+  min-width: 200px;
+  padding: 12px 22px;
+  background: transparent;
+  color: #f7f3ef;
+  border: 1px solid rgba(247, 243, 239, 0.7);
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: inherit;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.button:hover {
+  background: #f7f3ef;
+  color: #3c2a21;
+}
+
+.plainLink {
+  color: #f7f3ef;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.linkIcon {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-left: 6px;
+}
+
+.note {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* Desktop: hotel name, address and phone on the left; booking on the right */
+@media (min-width: 769px) {
+  .inner {
+    max-width: 960px;
+  }
+
+  .hotel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    text-align: left;
+  }
+
+  /* Link-only hotels: put the link where the booking button sits */
+  .hotel.linkOnly {
+    align-items: start;
+  }
+
+  .main,
+  .details {
+    text-align: left;
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    margin-top: -30px;
+    margin-bottom: -30px;
+    padding: 56px 16px 64px;
+  }
+
+  .heading {
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+  }
+
+  .name {
+    font-size: 1.3rem;
+  }
+}

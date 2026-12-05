@@ -1,0 +1,190 @@
+/* Full-bleed espresso panel, matching the other pages. Negative margins
+   cancel the padding of .mainContent (Layout.module.css). */
+.page {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: -60px;
+  margin-bottom: -60px;
+  background: #3c2a21;
+  padding: 60px 24px 80px;
+}
+
+.inner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Desktop: 4 columns. Single tiles are square, so a 3x3 hero and a 2x2
+   tall tile are also square, matching the template. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: auto;
+  gap: 28px;
+}
+
+.grid + .grid {
+  margin-top: 28px;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #5d5256;
+  cursor: pointer;
+  font: inherit;
+}
+
+/* Keep the focus outline off the tile after the viewer closes */
+.tile:focus {
+  outline: none;
+}
+
+/* Full-window viewer, opened by clicking a tile */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(36px);
+  backdrop-filter: blur(36px);
+  padding: 24px;
+  cursor: zoom-out;
+}
+
+.viewerImage {
+  max-width: calc(100vw - 160px);
+  max-height: calc(100vh - 48px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  cursor: default;
+  user-select: none;
+}
+
+.arrow,
+.close {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.35);
+  color: #f7f3ef;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.arrow:hover,
+.close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.prev {
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.next {
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.close {
+  top: 20px;
+  right: 20px;
+}
+
+@media (max-width: 768px) {
+  .viewerImage {
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 140px);
+  }
+
+  .arrow {
+    width: 40px;
+    height: 40px;
+    top: auto;
+    bottom: 24px;
+    transform: none;
+  }
+
+  .prev {
+    left: 24px;
+  }
+
+  .next {
+    right: 24px;
+  }
+}
+
+.tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.small {
+  aspect-ratio: 1 / 1;
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.hero {
+  grid-column: span 3;
+  grid-row: span 3;
+}
+
+/* Pinned to the right half of the bottom row, so the four small tiles
+   fill the left 2x2 block. */
+.tall {
+  grid-column: 3 / span 2;
+  grid-row: 1 / span 2;
+}
+
+@media (max-width: 768px) {
+  .page {
+    margin-top: -30px;
+    margin-bottom: -30px;
+    padding: 30px 12px 50px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .grid + .grid {
+    margin-top: 16px;
+  }
+
+  .hero,
+  .tall {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .tall {
+    grid-row: span 2;
+  }
+}

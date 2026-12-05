@@ -1,0 +1,50 @@
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  color: #3c2a21;
+}
+
+.unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+}
+
+.value {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  margin-top: 10px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  opacity: 0.8;
+}
+
+.done {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 1.6rem;
+  color: #3c2a21;
+}
+
+@media (max-width: 768px) {
+  .countdown {
+    gap: 24px;
+  }
+
+  .value {
+    font-size: 2rem;
+  }
+
+  .unit {
+    min-width: 70px;
+  }
+}

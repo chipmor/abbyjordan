@@ -30,7 +30,7 @@ function App() {
         </main>
 
         <footer className={styles.footer}>
-          <p>&copy; 2027 Abby & Jordan. Some rights reserved.</p>
+          <p>&copy; 2027 Abby & Jordan</p>
         </footer>
       </div>
     </Router>

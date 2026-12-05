@@ -69,24 +69,120 @@
   width: 100%;
 }
 
+/* Mobile-only controls: hidden on desktop */
+.menuButton,
+.closeButton,
+.backdrop,
+.closeItem,
+.mobileDate {
+  display: none;
+}
 
 @media (max-width: 768px) {
   .navContainer {
-    padding: 20px 16px 16px;
-    gap: 16px;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 16px 16px;
+    gap: 12px;
+  }
+
+  /* Date shown at the top of the sidebar, beside the close button */
+  .mobileDate {
+    display: block;
+    font-size: 0.95rem;
+    letter-spacing: 0.15em;
+    color: #fff;
+    opacity: 0.85;
   }
 
   .navLogo {
-    font-size: 1.4rem;
-    letter-spacing: 0.3em;
-    text-indent: 0.3em;
+    font-size: 1.2rem;
+    letter-spacing: 0.25em;
+    text-indent: 0.25em;
   }
 
+  .menuButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  /* Sidebar drawer sliding in from the left */
   .navMenu {
-    gap: 18px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 201;
+    width: 280px;
+    max-width: 85vw;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 28px;
+    padding: 24px 32px;
+    background: #3c2a21;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.35);
+    transform: translateX(-100%);
+  }
+
+  .navMenu.open {
+    transform: translateX(0);
+  }
+
+  /* Only while opening or closing, so resizing the window doesn't animate */
+  .navMenu.animate {
+    transition: transform 0.3s ease;
+  }
+
+  .closeItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-self: stretch;
+    width: 100%;
+  }
+
+  .closeButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
   }
 
   .navLink {
-    font-size: 0.9rem;
+    font-size: 1.2rem;
+    padding-bottom: 6px;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .backdrop.visible {
+    opacity: 1;
+    pointer-events: auto;
   }
 }

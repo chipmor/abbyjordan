@@ -1,8 +1,38 @@
-import { useForm, ValidationError } from '@formspree/react'
+import { useState } from 'react'
 import styles from './RSVP.module.css'
 
 function RSVP() {
-  const [state, handleSubmit] = useForm('meaeezwk')
+  const [status, setStatus] = useState('idle') // idle | submitting | success | error
+  const [errorMessage, setErrorMessage] = useState('')
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+    const form = e.currentTarget
+    const data = Object.fromEntries(new FormData(form))
+
+    setStatus('submitting')
+    setErrorMessage('')
+
+    try {
+      const res = await fetch('/.netlify/functions/rsvp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      })
+      const result = await res.json().catch(() => ({}))
+
+      if (res.ok && result.ok) {
+        setStatus('success')
+        form.reset()
+      } else {
+        setStatus('error')
+        setErrorMessage(result.error || 'Something went wrong. Please try again.')
+      }
+    } catch {
+      setStatus('error')
+      setErrorMessage('Something went wrong. Please check your connection and try again.')
+    }
+  }
 
   return (
     <>
@@ -12,10 +42,14 @@ function RSVP() {
       </section>
 
       <div className={styles.formContainer}>
-        {state.succeeded && (
+        {status === 'success' && (
           <div className={styles.successMessage}>
             ✓ Thank you for your RSVP! We'll see you there!
           </div>
+        )}
+
+        {status === 'error' && (
+          <div className={styles.errorMessage}>{errorMessage}</div>
         )}
 
         <form onSubmit={handleSubmit}>
@@ -30,7 +64,6 @@ function RSVP() {
               required
               placeholder="Your full name"
             />
-            <ValidationError field="name" errors={state.errors} />
           </div>
 
           <div className={styles.formGroup}>
@@ -44,7 +77,6 @@ function RSVP() {
               required
               placeholder="your@email.com"
             />
-            <ValidationError field="email" errors={state.errors} />
           </div>
 
           <div className={styles.formGroup}>
@@ -90,7 +122,6 @@ function RSVP() {
                 <label htmlFor="attending-no">No, I can't make it</label>
               </div>
             </div>
-            <ValidationError field="attending" errors={state.errors} />
           </div>
 
           <div className={styles.formGroup}>
@@ -118,9 +149,9 @@ function RSVP() {
           <button
             type="submit"
             className={styles.submitButton}
-            disabled={state.submitting}
+            disabled={status === 'submitting'}
           >
-            {state.submitting ? 'Submitting...' : 'Submit RSVP'}
+            {status === 'submitting' ? 'Submitting...' : 'Submit RSVP'}
           </button>
         </form>
       </div>

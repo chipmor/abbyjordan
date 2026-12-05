@@ -25,6 +25,9 @@ const GROOMSMEN = [
   'Bryan Cook',
 ]
 
+// Pair each bridesmaid with a groomsman, one per row across the aisle
+const ROWS = BRIDESMAIDS.map((name, i) => [name, GROOMSMEN[i]])
+
 function WeddingParty() {
   return (
     <div className={styles.page}>
@@ -40,24 +43,20 @@ function WeddingParty() {
           ))}
         </section>
 
-        <div className={styles.columns}>
-          <section>
-            <h3 className={styles.groupHeading}>Bridesmaids</h3>
-            <ul className={styles.list}>
-              {BRIDESMAIDS.map((name) => (
-                <li key={name}>{name}</li>
-              ))}
-            </ul>
-          </section>
+        <div className={styles.aisle}>
+          <div className={`${styles.row} ${styles.labels}`}>
+            <h3 className={styles.sideLabel}>Bridesmaids</h3>
+            <span className={styles.line} aria-hidden="true" />
+            <h3 className={`${styles.sideLabel} ${styles.sideLabelRight}`}>Groomsmen</h3>
+          </div>
 
-          <section>
-            <h3 className={styles.groupHeading}>Groomsmen</h3>
-            <ul className={styles.list}>
-              {GROOMSMEN.map((name) => (
-                <li key={name}>{name}</li>
-              ))}
-            </ul>
-          </section>
+          {ROWS.map(([bridesmaid, groomsman]) => (
+            <div key={bridesmaid} className={styles.row}>
+              <p className={styles.bridesmaid}>{bridesmaid}</p>
+              <span className={styles.line} aria-hidden="true" />
+              <p className={styles.groomsman}>{groomsman}</p>
+            </div>
+          ))}
         </div>
       </div>
     </div>

@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@formspree/react": "^3.0.0",
+    "@netlify/blobs": "^11.1.12",
     "lucide-react": "^1.84.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",

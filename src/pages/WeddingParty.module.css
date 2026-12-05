@@ -54,32 +54,54 @@
   font-weight: 700;
 }
 
-.columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
+/* The aisle: left column for bridesmaids, a thin line down the middle,
+   right column for groomsmen. Rows have no gap so the line is continuous. */
+.aisle {
+  display: flex;
+  flex-direction: column;
 }
 
-.groupHeading {
-  font-size: 1.1rem;
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+}
+
+.line {
+  background: rgba(247, 243, 239, 0.45);
+}
+
+.labels {
+  margin-bottom: 12px;
+}
+
+.sideLabel {
+  font-size: 1rem;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.25em;
-  margin-bottom: 28px;
+  padding: 0 32px 0 0;
+  text-align: right;
 }
 
-.list {
-  list-style: none;
+.sideLabelRight {
+  padding: 0 0 0 32px;
+  text-align: left;
 }
 
-.list li {
+.bridesmaid,
+.groomsman {
   font-size: 1.1rem;
-  padding: 10px 0;
-  border-bottom: 1px solid rgba(247, 243, 239, 0.14);
+  padding: 14px 0;
 }
 
-.list li:last-child {
-  border-bottom: none;
+.bridesmaid {
+  text-align: right;
+  padding-right: 32px;
+}
+
+.groomsman {
+  text-align: left;
+  padding-left: 32px;
 }
 
 @media (max-width: 768px) {
@@ -98,8 +120,28 @@
     gap: 40px;
   }
 
-  .columns {
-    grid-template-columns: 1fr;
-    gap: 48px;
+  .bridesmaid,
+  .groomsman {
+    font-size: 0.95rem;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .bridesmaid {
+    padding-right: 12px;
+  }
+
+  .groomsman {
+    padding-left: 12px;
+  }
+
+  .sideLabel {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    padding-right: 12px;
+  }
+
+  .sideLabelRight {
+    padding-left: 12px;
   }
 }

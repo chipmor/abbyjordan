@@ -115,6 +115,34 @@
   color: #3c2a21;
 }
 
+/* Desktop: icon, title and time on the left; venue and buttons on the right */
+@media (min-width: 769px) {
+  .inner {
+    max-width: 960px;
+  }
+
+  .event {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    text-align: left;
+  }
+
+  .main,
+  .details {
+    text-align: left;
+  }
+
+  .icon {
+    margin: 0 0 16px;
+  }
+
+  .buttons {
+    justify-content: flex-start;
+  }
+}
+
 @media (max-width: 768px) {
   .page {
     margin-top: -30px;

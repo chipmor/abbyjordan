@@ -35,7 +35,7 @@ function LandingPage() {
       </main>
 
       <footer className="footer">
-        <p>&copy; 2026 Abby Jordan. All rights reserved.</p>
+        <p>&copy; 2027 Abby Jordan. All rights reserved.</p>
       </footer>
     </div>
   )

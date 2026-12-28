@@ -7,3 +7,9 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+# Local development with `netlify dev`: run the Vite server and proxy to it
+[dev]
+  command = "npm run dev"
+  targetPort = 3000
+  port = 8888

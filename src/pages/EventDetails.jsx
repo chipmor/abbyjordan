@@ -19,7 +19,7 @@ const SCHEDULE = [
         start: '1700',
         end: '2000',
         timeLabel: '5:00 pm - 8:00 pm',
-        venue: VENUE,
+        locationTbd: true,
       },
       {
         id: 'cocktail-hour-fri-1',
@@ -29,7 +29,7 @@ const SCHEDULE = [
         start: '1800',
         end: '1900',
         timeLabel: '6:00 pm - 7:00 pm',
-        venue: VENUE,
+        locationTbd: true,
       },
     ],
   },
@@ -69,6 +69,7 @@ function googleCalendarUrl(event, title) {
     ctz: 'America/New_York',
   })
   if (event.venue) params.set('location', `${event.venue.name}, ${event.venue.address}`)
+  else if (event.locationTbd) params.set('location', 'Leesburg, VA')
   return `https://calendar.google.com/calendar/render?${params.toString()}`
 }
 
@@ -95,6 +96,13 @@ function EventDetails() {
               </div>
 
               <div className={styles.details}>
+              {event.locationTbd && (
+                <div className={styles.venue}>
+                  <p className={styles.venueName}>Leesburg, Virginia</p>
+                  <p className={styles.venueName}>Location to be determined</p>
+                </div>
+              )}
+
               {event.venue && (
                 <div className={styles.venue}>
                   <p className={styles.venueName}>{event.venue.name}</p>

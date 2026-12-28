@@ -178,13 +178,21 @@
     margin-top: 16px;
   }
 
+  /* The large tiles hold only an absolutely positioned image, so they need
+     an explicit aspect ratio or their grid rows collapse to zero height. On
+     mobile they take a full row each, so the page stacks down the screen
+     and every photo can be reached by scrolling. */
   .hero,
   .tall {
-    grid-column: span 2;
-    grid-row: span 2;
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 1 / 1;
   }
 
-  .tall {
-    grid-row: span 2;
+  /* The top section has three small photos beside the hero, so the last one
+     would sit alone in its row. Give it the full width instead. */
+  .grid:first-child .tile:last-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 1 / 1;
   }
 }

@@ -49,6 +49,24 @@
   margin-bottom: 10px;
 }
 
+.nameRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Square with rounded corners, matching the gallery tiles. */
+.thumb {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #5d5256;
+  display: block;
+}
+
 .name {
   font-size: 1.5rem;
   font-weight: 700;
@@ -94,12 +112,21 @@
   padding: 14px 0;
 }
 
+/* Name sits left of the thumbnail, both right-aligned against the aisle */
 .bridesmaid {
-  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
   padding-right: 32px;
 }
 
+/* Thumbnail sits left of the name, on the aisle side */
 .groomsman {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
   text-align: left;
   padding-left: 32px;
 }

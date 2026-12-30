@@ -27,18 +27,32 @@
   margin-bottom: 56px;
 }
 
+/* Two halves split by the middle, like the rows below: the matron's name and
+   photo sit left of centre, the best man's photo and name sit right of it. */
 .honor {
-  display: flex;
-  justify-content: center;
-  gap: 80px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   margin-bottom: 64px;
   padding-bottom: 56px;
   border-bottom: 1px solid rgba(247, 243, 239, 0.45);
 }
 
-.honorMember {
-  min-width: 220px;
+.honorLeft {
+  text-align: right;
+  padding-right: 32px;
+}
+
+.honorLeft .nameRow {
+  justify-content: flex-end;
+}
+
+.honorRight {
+  text-align: left;
+  padding-left: 32px;
+}
+
+.honorRight .nameRow {
+  justify-content: flex-start;
 }
 
 .role {
@@ -143,8 +157,27 @@
     letter-spacing: 0.2em;
   }
 
+  /* Too narrow for two halves: stack them centred, names before photos */
   .honor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: 40px;
+  }
+
+  .honorLeft,
+  .honorRight {
+    text-align: center;
+    padding: 0;
+  }
+
+  .honorLeft .nameRow,
+  .honorRight .nameRow {
+    justify-content: center;
+  }
+
+  .honorRight .nameRow {
+    flex-direction: row-reverse;
   }
 
   .bridesmaid,

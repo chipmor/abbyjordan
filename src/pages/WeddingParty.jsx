@@ -2,26 +2,29 @@ import styles from './WeddingParty.module.css'
 
 const HONOR = [
   { name: 'DD Soforo', role: 'Matron of Honor', photo: '/images/wedding-party/dd-thumb.jpeg' },
-  { name: 'Adrian Aley', role: 'Best Man' },
+  { name: 'Adrian Aley', role: 'Best Man', photo: '/images/wedding-party/adrian-thumb.jpg' },
 ]
+
+// The matron sits left of the middle, the best man right of it
+const [matron, bestMan] = HONOR
 
 const BRIDESMAIDS = [
   { name: 'Myca Mitchell', photo: '/images/wedding-party/myca-thumb.jpg' },
-  { name: 'Lemore Fritz' },
+  { name: 'Lemore Fritz', photo: '/images/wedding-party/lemore-thumb.jpg' },
   { name: 'Mia Watson' },
   { name: 'LaNiika Stewart' },
   { name: 'MacKenzie Galloway', photo: '/images/wedding-party/mackenzie-thumb.jpg' },
   { name: 'Kamila Bourdouane', photo: '/images/wedding-party/kamila-thumb.jpg' },
-  { name: 'Brielle Aley' },
+  { name: 'Brielle Aley', photo: '/images/wedding-party/brielle-thumb.jpg' },
 ]
 
 const GROOMSMEN = [
   { name: 'Chip Morrow', photo: '/images/wedding-party/chip-thumb.jpg' },
-  { name: 'Jayson Robinson' },
-  { name: 'Parker Holland' },
-  { name: 'Michael Mann' },
+  { name: 'Jayson Robinson', photo: '/images/wedding-party/jayson-thumb.jpg' },
+  { name: 'Parker Holland', photo: '/images/wedding-party/parker-thumb.jpg' },
+  { name: 'Michael Mann', photo: '/images/wedding-party/michael-thumb.jpg' },
   { name: 'Gabe Aley' },
-  { name: 'Chase Camp' },
+  { name: 'Chase Camp', photo: '/images/wedding-party/chase-thumb.jpg' },
   { name: 'Bryan Cook' },
 ]
 
@@ -35,17 +38,24 @@ function WeddingParty() {
         <h2 className={styles.heading}>Wedding Party</h2>
 
         <section className={styles.honor}>
-          {HONOR.map((person) => (
-            <div key={person.name} className={styles.honorMember}>
-              <p className={styles.role}>{person.role}</p>
-              <div className={styles.nameRow}>
-                <p className={styles.name}>{person.name}</p>
-                {person.photo && (
-                  <img className={styles.thumb} src={person.photo} alt="" loading="lazy" />
-                )}
-              </div>
+          <div className={styles.honorLeft}>
+            <p className={styles.role}>{matron.role}</p>
+            <div className={styles.nameRow}>
+              <p className={styles.name}>{matron.name}</p>
+              {matron.photo && (
+                <img className={styles.thumb} src={matron.photo} alt="" loading="lazy" />
+              )}
             </div>
-          ))}
+          </div>
+          <div className={styles.honorRight}>
+            <p className={styles.role}>{bestMan.role}</p>
+            <div className={styles.nameRow}>
+              {bestMan.photo && (
+                <img className={styles.thumb} src={bestMan.photo} alt="" loading="lazy" />
+              )}
+              <p className={styles.name}>{bestMan.name}</p>
+            </div>
+          </div>
         </section>
 
         <div className={styles.aisle}>

@@ -11,3 +11,6 @@ dist/
 .pnp.js
 coverage/
 build/
+
+# Local Netlify folder
+.netlify

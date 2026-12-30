@@ -15,7 +15,6 @@ const TOP_SECTION = [
 const BOTTOM_SECTION = [
   { src: '/images/gallery-page/photo-5.jpg', alt: 'Abby and Jordan', size: 'small' },
   { src: '/images/gallery-page/photo-6.jpg', alt: 'Abby and Jordan', size: 'small' },
-  { src: '/images/gallery-page/photo-7.jpg', alt: 'Abby and Jordan', size: 'small' },
   { src: '/images/gallery-page/photo-8.jpg', alt: 'Abby and Jordan', size: 'small' },
   { src: '/images/gallery-page/photo-9.jpg', alt: 'Abby and Jordan', size: 'tall' },
 ]
